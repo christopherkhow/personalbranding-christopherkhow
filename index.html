@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Christopher Alexander Khow — Portofolio Branding</title>
+  <meta name="description"
+    content="Portofolio personal branding Christopher Alexander Khow — Mahasiswa Informatika Universitas Sam Ratulangi Manado, IoT, Full-Stack Web, Desain Grafis, dan Rental PS PLAYERS.MDO." />
+  <meta name="theme-color" content="#09090B" id="theme-color-meta" />
+
+  <!-- Open Graph untuk pratinjau bio Instagram, TikTok, WhatsApp & Telegram -->
+  <meta property="og:title" content="Christopher Alexander Khow — Portofolio Branding" />
+  <meta property="og:description"
+    content="Tech & Entrepreneur — IoT, Full-Stack Web, Desain Grafis, Sistem Informasi, dan Rental PS PLAYERS.MDO." />
+  <meta property="og:type" content="website" />
+
+  <!-- Mencegah kedipan tema (FOUT) sebelum halaman dirender: default Dark Mode -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('cak-theme');
+        var theme = saved === 'light' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        var meta = document.getElementById('theme-color-meta');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#09090B');
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Google Fonts: Anton (Poster Condensed) + Syne + Instrument Serif Italic + JetBrains Mono + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'Montserrat', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            editorial: ['Montserrat', 'sans-serif'],
+            serifEditorial: ['Instrument Serif', 'Georgia', 'serif'],
+            monoTech: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome 6 Free CDN (Ikon resmi Media Sosial) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="is-loading antialiased selection:bg-[var(--accent)] selection:text-white">
+
+  <!-- ======================================================================
+       0. LOADING SCREEN / PRELOADER (FONT ACAK TAPI RAPI + SCRAMBLE EFFECT)
+       ====================================================================== -->
+  <div id="site-preloader" class="preloader-overlay editorial-grid-bg" aria-live="polite">
+    <div class="hero-ambient-orb absolute w-[420px] h-[420px] rounded-full opacity-80" aria-hidden="true"></div>
+
+    <div class="preloader-content relative z-10 flex flex-col items-center text-center max-w-2xl px-4">
+      <!-- Label Atas Monospace -->
+      <p class="font-mono-tech text-[10px] sm:text-xs uppercase tracking-[0.34em] text-[var(--text-muted)] mb-5">
+        [ INITIALIZING EXPERIENCE • 2026 ]
+      </p>
+
+      <!-- Nama Christopher: Mix Font Editorial (Syne Bold + Instrument Serif Italic + Mono) -->
+      <div class="space-y-1.5 sm:space-y-2 mb-4">
+        <div class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+          <span data-scramble="CHRISTOPHER"
+            class="font-display font-extrabold uppercase text-2xl sm:text-5xl tracking-[-0.03em] text-[var(--text-primary)]">CHRISTOPHER</span>
+          <span data-scramble="Alexander"
+            class="font-serif-editorial italic font-normal text-3xl sm:text-6xl tracking-[0.02em] text-[var(--accent)]">Alexander</span>
+          <span data-scramble="KHOW"
+            class="font-display font-extrabold uppercase text-2xl sm:text-5xl tracking-[-0.03em] text-[var(--text-primary)]">KHOW</span>
+        </div>
+
+        <!-- Sub-judul Portofolio Branding -->
+        <div class="flex items-center justify-center gap-2.5 pt-1">
+          <span class="w-6 sm:w-10 h-px bg-[var(--accent)] opacity-70"></span>
+          <p class="text-xs sm:text-base uppercase tracking-[0.26em] text-[var(--text-secondary)]">
+            <span data-scramble="PORTOFOLIO"
+              class="font-mono-tech font-bold text-[var(--text-primary)]">PORTOFOLIO</span>
+            <span data-scramble="Branding"
+              class="font-serif-editorial italic normal-case text-lg sm:text-2xl tracking-[0.04em] text-[var(--accent)] ml-1.5">Branding</span>
+          </p>
+          <span class="w-6 sm:w-10 h-px bg-[var(--accent)] opacity-70"></span>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Persentase -->
+      <div class="mt-6 flex flex-col items-center gap-2.5">
+        <div class="preloader-progress-track">
+          <div id="preloader-bar" class="preloader-progress-fill"></div>
+        </div>
+        <div
+          class="w-[min(320px,78vw)] flex items-center justify-between font-mono-tech text-[10px] tracking-[0.2em] text-[var(--text-muted)]">
+          <span>MANADO, ID</span>
+          <span id="preloader-percent" class="font-bold text-[var(--text-primary)]">00%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VANTA.JS 3D INTERACTIVE BACKGROUND LAYER
+       ====================================================================== -->
+  <div id="vanta-bg" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       1. TOP BRAND BAR + FLOATING CENTERED TRANSPARENT GLASS PILL NAV
+       Tombol Home, About Me, Portofolio, Contact melayang di tengah & transparan!
+       ====================================================================== -->
+  <header id="site-navbar" class="top-mini-bar fixed top-0 inset-x-0 z-40 pointer-events-none">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark Kiri -->
+      <a href="#top" data-scroll-to="#top"
+        class="pointer-events-auto floating-pill-nav theme-surface inline-flex items-center gap-2 px-3.5 py-2 rounded-full focus:outline-none">
+        <span class="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"></span>
+        <span
+          class="font-display font-extrabold text-[10.5px] sm:text-xs tracking-[0.14em] uppercase text-[var(--text-primary)] whitespace-nowrap">
+          CHRISTOPHER A. KHOW
+        </span>
+      </a>
+
+      <!-- Tombol Toggle Switch Ganti Tema (Dark <-> Light) Kanan -->
+      <div class="pointer-events-auto flex items-center gap-3">
+        <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Ganti tema gelap atau terang"
+          aria-pressed="false" title="Ganti Mode Gelap / Terang">
+          <span class="theme-toggle-thumb" aria-hidden="true"></span>
+          <span class="theme-toggle-icons" aria-hidden="true">
+            <i data-lucide="moon" class="w-3.5 h-3.5 theme-toggle-icon-dark" stroke-width="2"></i>
+            <i data-lucide="sun" class="w-3.5 h-3.5 theme-toggle-icon-light" stroke-width="2"></i>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLOATING GLASS PILL NAVIGATION (MELAYANG DI ATAS TENGAH — HP & LAPTOP!) -->
+  <nav id="floating-nav" aria-label="Navigasi Utama Melayang"
+    class="floating-pill-nav theme-surface fixed top-[58px] md:top-4 left-1/2 -translate-x-1/2 z-50 rounded-full p-1 sm:p-1.5 flex items-center gap-0.5 sm:gap-1 max-w-[95vw]">
+    <a href="#home" data-scroll-to="#home" data-nav-section="home"
+      class="floating-nav-link is-active px-2.5 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.08em]">
+      <span>Home</span>
+    </a>
+    <a href="#tentang" data-scroll-to="#tentang" data-nav-section="tentang"
+      class="floating-nav-link px-2.5 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.08em]">
+      <span>About Me</span>
+    </a>
+    <a href="#portofolio" data-scroll-to="#portofolio" data-nav-section="portofolio"
+      class="floating-nav-link px-2.5 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.08em]">
+      <span>Portofolio</span>
+    </a>
+    <a href="#kontak" data-scroll-to="#kontak" data-nav-section="kontak"
+      class="floating-nav-link px-2.5 sm:px-4 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-[0.08em]">
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <main id="top" class="relative z-10">
+
+    <!-- ====================================================================
+         1. HOME SECTION — CINEMATIC MONOCHROME POSTER COVER (TERPISAH DARI ABOUT ME)
+         Terinspirasi gaya poster editorial kontras tinggi dengan foto B&W Anda
+         di tengah dan tipografi condensed raksasa membentang di belakang/samping!
+         ==================================================================== -->
+    <section id="home"
+      class="home-poster-section theme-surface relative flex flex-col justify-between pt-28 md:pt-24 pb-7 sm:pb-10 px-4 sm:px-8 border-b border-[var(--border-subtle)]">
+
+      <!-- Area Tengah Poster: Teks Raksasa CHRIS | Foto B&W Christopher | KHOW -->
+      <div
+        class="relative flex-1 flex items-center justify-center max-w-7xl w-full mx-auto my-auto min-h-[62svh] sm:min-h-[68svh]">
+
+        <!-- Lapisan 1 (z-10): Tipografi Condensed Raksasa di BELAKANG Foto (CHRIS  KHOW) -->
+        <div
+          class="relative z-10 w-full flex items-center justify-center sm:justify-between gap-4 sm:gap-8 -translate-y-8 sm:-translate-y-6 pointer-events-none">
+          <h1 data-split-words data-home-only class="home-poster-word text-left">
+            CHRIS
+          </h1>
+          <span data-split-words data-home-only class="home-poster-word text-right">
+            KHOW
+          </span>
+        </div>
+
+        <!-- Lapisan 2 (z-20): Foto PNG Transparan Tanpa Background di DEPAN Nama -->
+        <div
+          class="home-bw-portrait-wrap home-reveal absolute left-1/2 bottom-0 -translate-x-1/2 z-20 w-[72vw] max-w-[320px] sm:w-[40vw] sm:max-w-[410px] lg:max-w-[460px] h-[54svh] sm:h-[64svh] max-h-[560px]">
+          <img src="assets/foto-home-cutout.png" alt="Potret monokrom Christopher Alexander Khow tanpa background"
+            loading="eager" fetchpriority="high" class="home-bw-portrait" />
+        </div>
+
+        <!-- Lapisan 3: Caption Kiri & Kanan Tepat di Bawah Tipografi Raksasa -->
+        <div
+          class="home-reveal absolute inset-x-0 bottom-[12%] sm:bottom-[16%] z-30 flex items-center justify-between gap-4 px-1 sm:px-2 pointer-events-none">
+          <p
+            class="text-[10px] sm:text-sm font-semibold tracking-[0.04em] text-[var(--text-primary)] max-w-[42%] leading-snug">
+            Personal Branding &amp; Tech Builder
+          </p>
+          <p
+            class="text-[10px] sm:text-sm font-semibold tracking-[0.04em] text-[var(--text-primary)] text-right max-w-[44%] leading-snug">
+            Presented By: Christopher A. Khow
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Baris Bawah Poster Home (Mirip sudut bawah referensi: Ikon Sosmed Kiri | Scroll | Handle Kanan) -->
+      <div class="home-reveal relative z-30 max-w-7xl w-full mx-auto pt-4 flex items-center justify-between gap-3">
+        <!-- Ikon Media Sosial Cepat di Kiri Bawah -->
+        <div class="flex items-center gap-2">
+          <a href="https://www.instagram.com/christopherkhow_" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram Christopher" class="home-mini-social">
+            <i class="fa-brands fa-instagram text-sm" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.facebook.com/christopheralexanderkhow" target="_blank" rel="noopener noreferrer"
+            aria-label="Facebook Christopher" class="home-mini-social">
+            <i class="fa-brands fa-facebook-f text-xs" aria-hidden="true"></i>
+          </a>
+          <a href="https://www.tiktok.com/@christopherkhow" target="_blank" rel="noopener noreferrer"
+            aria-label="TikTok Christopher" class="home-mini-social">
+            <i class="fa-brands fa-tiktok text-xs" aria-hidden="true"></i>
+          </a>
+          <a href="https://wa.me/6289509493456" target="_blank" rel="noopener noreferrer"
+            aria-label="WhatsApp Christopher" class="home-mini-social">
+            <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Tombol Scroll ke About Me -->
+        <a href="#tentang" data-scroll-to="#tentang"
+          class="hidden sm:inline-flex items-center gap-2 font-mono-tech text-[10px] uppercase tracking-[0.22em] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+          <span>Scroll ke About Me</span>
+          <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-[var(--accent)]" stroke-width="2"></i>
+        </a>
+
+        <!-- Handle Kanan Bawah -->
+        <a href="https://t.me/christopherkhow" target="_blank" rel="noopener noreferrer"
+          class="font-mono-tech text-[10px] sm:text-xs font-semibold tracking-[0.06em] text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors">
+          t.me/christopherkhow
+        </a>
+      </div>
+
+    </section>
+
+    <!-- ====================================================================
+         2. ABOUT ME SECTION (UNIFIED SPLIT-GLASS POSTER DI HP & DESKTOP)
+         Sekarang TERPISAH dari Home — baru beranimasi 1 per 1 saat di-scroll ke sini!
+         ==================================================================== -->
+    <section id="tentang"
+      class="hero-section theme-surface relative py-14 sm:py-20 lg:py-24 overflow-hidden border-b border-[var(--border-subtle)]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+        <!-- SATU BINGKAI POSTER SPLIT-GLASS MENYATU (HP & LAPTOP SAMA-SAMA MENYATU!) -->
+        <div
+          class="hero-poster-frame theme-surface relative rounded-[28px] sm:rounded-[34px] min-h-[78svh] sm:min-h-[640px] lg:min-h-[calc(100svh-12rem)] flex flex-col justify-between">
+
+          <!-- LAPISAN 1: FOTO POTRET UTAMA FULL-BLEED DI TENGAH POSTER (HP & DESKTOP) -->
+          <div class="absolute inset-0 z-0 pointer-events-none">
+            <img src="assets/foto-christopher.jpg" alt="Foto potret Christopher Alexander Khow" loading="eager"
+              fetchpriority="high" class="hero-portrait-img w-full h-full object-cover" />
+            <!-- Scrim lembut atas & bawah agar teks di dalam foto selalu kontras tajam -->
+            <div class="hero-poster-scrim-bottom absolute inset-0"></div>
+            <!-- Scrim lembut sisi kiri khusus Desktop -->
+            <div class="hidden lg:block absolute inset-y-0 left-0 w-[52%]" style="background: var(--hero-scrim-left);">
+            </div>
+          </div>
+
+          <!-- LAPISAN 2: PANEL FROSTED GLASS SEPARUH KANAN (HP & DESKTOP!) -->
+          <div class="hero-split-glass theme-surface absolute top-0 bottom-0 left-1/2 right-0 z-10 pointer-events-none">
+            <!-- Garis aksen tipis pemisah belahan kaca -->
+            <div
+              class="absolute top-0 bottom-0 left-0 w-px bg-gradient-to-b from-transparent via-[var(--accent)] to-transparent opacity-70">
+            </div>
+          </div>
+
+          <!-- LAPISAN 3: KONTEN POSTER DI DALAM FOTO (HP & DESKTOP MENYATU) -->
+          <div class="relative z-20 flex-1 flex flex-col justify-between p-5 sm:p-8 lg:p-12">
+
+            <!-- BARIS ATAS DI DALAM FOTO: Personal Branding (Kanan Kaca) -->
+            <div class="hero-fade flex items-center justify-end gap-3 pb-4 border-b border-white/15">
+              <div class="flex items-center gap-2.5 text-right">
+                <span
+                  class="font-mono-tech text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+                  PERSONAL BRANDING
+                </span>
+                <span
+                  class="hidden sm:inline font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  • 2026
+                </span>
+              </div>
+            </div>
+
+            <!-- RUANG TENGAH TERBUKA DI HP AGAR WAJAH & CAHAYA FOTO TERLIHAT JELAS -->
+            <div class="h-36 sm:h-40 lg:hidden" aria-hidden="true"></div>
+
+            <!-- BARIS UTAMA DI DALAM FOTO: NAMA, PENJELASAN MEMBESAR & CTA -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 items-end lg:my-auto pt-4 lg:pt-12">
+
+              <!-- SISI KIRI DI DALAM FOTO: Nama + Garis Aksen + Kartu Penjelasan Membesar saat Hover/Tap -->
+              <div class="space-y-4">
+                <div>
+                  <h1 data-split-words
+                    class="font-display font-extrabold uppercase text-[var(--text-primary)] text-[clamp(1.65rem,3.6vw,3.3rem)] leading-[1.03] tracking-[-0.03em] drop-shadow-sm">
+                    HI, I'M CHRISTOPHER ALEXANDER KHOW
+                  </h1>
+                  <div class="hero-accent-line mt-3.5 w-16 h-[3px] rounded-full bg-[var(--accent)]"></div>
+                </div>
+
+                <!-- KARTU PENJELASAN INTERAKTIF: Arahkan Kursor / Tap -> Langsung Membesar & Menampilkan Penjelasan Penuh! -->
+                <div id="hero-bio-card" role="button" tabindex="0" aria-expanded="false"
+                  class="hero-fade bio-expand-card theme-surface max-w-md">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-2 h-2 rounded-full bg-[var(--accent)] shrink-0"></span>
+                      <span
+                        class="font-mono-tech text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--accent)] truncate">
+                        About Me
+                      </span>
+                    </div>
+                    <span
+                      class="inline-flex items-center gap-1 font-mono-tech text-[9.5px] uppercase tracking-[0.12em] text-[var(--text-secondary)] shrink-0">
+                      <span id="hero-bio-label">Detail</span>
+                      <i data-lucide="chevron-down" class="bio-expand-icon w-3.5 h-3.5" stroke-width="2"></i>
+                    </span>
+                  </div>
+
+                  <!-- Pratinjau singkat saat diam -->
+                  <p
+                    class="bio-teaser-line mt-1.5 text-xs sm:text-[13px] text-[var(--text-primary)] font-medium leading-snug">
+                    Teknologi, Sistem Informasi Perbankan &amp; Usaha Mandiri.
+                  </p>
+
+                  <!-- Penjelasan Lengkap yang Membesar Halus saat Kursor Mengarah / Di-Tap -->
+                  <div class="bio-expand-body">
+                    <div class="bio-expand-inner space-y-3 pt-2 border-t border-[var(--border-subtle)]">
+                      <p class="text-[12.5px] sm:text-[14px] leading-relaxed text-[var(--text-primary)]">
+                        Halo, saya Christopher. Saya belajar di bidang teknologi, tapi minat saya tidak berhenti di
+                        depan layar. Dari pengalaman di divisi Sistem Informasi perbankan hingga menjalankan usaha
+                        sendiri, saya senang melihat bagaimana kode, perangkat keras, dan manajemen bisnis bisa
+                        dirangkai menjadi sesuatu yang rapi dan berjalan stabil.
+                      </p>
+                      <div class="flex flex-wrap gap-1.5 pt-0.5">
+                        <span
+                          class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-glass)]">Informatika
+                          UNSRAT</span>
+                        <span
+                          class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-glass)]">Bank
+                          BSG • Divisi SI</span>
+                        <span
+                          class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-glass)]">PLAYERS.MDO</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SISI KANAN DI DALAM FOTO (DI ATAS PANEL KACA BURAM): Manifesto & 2 CTA -->
+              <div class="space-y-4 lg:pl-10">
+                <div class="space-y-1.5">
+                  <p
+                    class="hero-fade font-mono-tech text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--accent)]">
+                    FOKUS &amp; MISI
+                  </p>
+                  <h2 data-split-words
+                    class="font-display font-extrabold uppercase text-xl sm:text-3xl xl:text-[2.2rem] leading-[1.06] tracking-[-0.02em] text-[var(--text-primary)]">
+                    TECH &amp; ENTREPRENEUR
+                  </h2>
+                  <p class="hero-fade text-xs sm:text-[15px] leading-relaxed text-[var(--text-secondary)] max-w-md">
+                    Mengubah ide teknologi menjadi sistem nyata dan bisnis yang bertumbuh.
+                  </p>
+                </div>
+
+                <!-- 2 Tombol CTA -->
+                <div class="hero-fade grid grid-cols-2 gap-2.5 sm:flex sm:items-center sm:gap-3.5 pt-1">
+                  <a href="#kontak" data-scroll-to="#kontak"
+                    class="btn-primary inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em]">
+                    <span>Hubungi Saya</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4" stroke-width="2"></i>
+                  </a>
+                  <a href="#pengalaman" data-scroll-to="#pengalaman"
+                    class="btn-secondary inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-2xl text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em]">
+                    <span>Pengalaman</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4" stroke-width="1.75"></i>
+                  </a>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- BARIS BAWAH DI DALAM FOTO: Lokasi Indonesia, Sulawesi Utara, Manado -->
+            <div
+              class="hero-fade mt-6 pt-3.5 border-t border-white/15 flex items-center justify-start gap-3 font-mono-tech text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[var(--accent)] shrink-0" stroke-width="2"></i>
+                <span>Indonesia, Sulawesi Utara, Manado</span>
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ================================================================
+             3 KOTAK HIGHLIGHT MENYAMPING (DI BAWAH BINGKAI POSTER)
+             ================================================================ -->
+        <div class="pt-5 lg:pt-6">
+          <div
+            class="flex md:hidden items-center justify-between mb-2.5 text-[10px] font-mono-tech uppercase tracking-[0.18em] text-[var(--text-muted)]">
+            <span>SOROTAN UTAMA</span>
+            <span class="inline-flex items-center gap-1 text-[var(--accent)]">
+              <span>Geser</span>
+              <i data-lucide="arrow-right" class="w-3 h-3" stroke-width="2"></i>
+            </span>
+          </div>
+
+          <div
+            class="stats-group mobile-h-rail md:grid md:grid-cols-3 gap-3.5 md:gap-5 -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0">
+
+            <!-- Kotak 1: PLAYERS.MDO (Foto latar transparan + membesar saat scroll) -->
+            <div
+              class="stat-item highlight-box theme-surface w-[80vw] max-w-[310px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl p-5 sm:p-6 min-h-[210px] flex flex-col justify-end">
+              <img src="assets/bisnis-rental/WhatsApp Image 2026-12-02 at 22.27.44 (2).jpeg"
+                alt="Usaha Rental PS PLAYERS.MDO" loading="lazy" class="highlight-bg-img" />
+              <div class="highlight-bg-scrim" aria-hidden="true"></div>
+              <div class="relative z-10">
+                <h3 class="font-display font-extrabold text-base sm:text-lg leading-tight text-[var(--text-primary)]">
+                  PLAYERS.MDO
+                </h3>
+                <p class="mt-2 text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  Dirintis dari nol sejak 2025 berdasarkan ide dan konsep sendiri, usaha rental PlayStation ini terus
+                  dikembangkan secara konsisten hingga bertahan stabil sampai sekarang.
+                </p>
+              </div>
+            </div>
+
+            <!-- Kotak 2: Divisi Sistem Informasi Bank BSG (Foto latar transparan + membesar saat scroll) -->
+            <div
+              class="stat-item highlight-box theme-surface w-[80vw] max-w-[310px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl p-5 sm:p-6 min-h-[210px] flex flex-col justify-end">
+              <img src="assets/bankBSG/WhatsApp Image 2026-12-02 at 22.28.21.jpeg"
+                alt="Magang Bank BSG Divisi Sistem Informasi" loading="lazy" class="highlight-bg-img" />
+              <div class="highlight-bg-scrim" aria-hidden="true"></div>
+              <div class="relative z-10">
+                <h3 class="font-display font-extrabold text-base sm:text-lg leading-tight text-[var(--text-primary)]">
+                  Divisi Sistem Informasi
+                </h3>
+                <p class="mt-2 text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  Magang sejak 2025 di Bank BSG dan dipercaya merancang UI/UX aplikasi internal, sekaligus membangun
+                  aplikasi To-Do List seluruh karyawan serta sistem Writer untuk surat masuk-keluar dan tanda tangan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Kotak 3: IoT, Full-Stack & Desain Grafis (Foto latar transparan + membesar saat scroll) -->
+            <div
+              class="stat-item highlight-box theme-surface w-[80vw] max-w-[310px] md:w-auto md:max-w-none shrink-0 snap-start rounded-2xl p-5 sm:p-6 min-h-[210px] flex flex-col justify-end">
+              <img src="assets/iot/WhatsApp Image 2026-12-02 at 22.28.19.jpeg" alt="Perancangan Sistem IoT Berbasis Web"
+                loading="lazy" class="highlight-bg-img" />
+              <div class="highlight-bg-scrim" aria-hidden="true"></div>
+              <div class="relative z-10">
+                <h3 class="font-display font-extrabold text-base sm:text-lg leading-tight text-[var(--text-primary)]">
+                  IoT, Full-Stack &amp; Desain Grafis
+                </h3>
+                <p class="mt-2 text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  Merancang sistem Internet of Things (IoT) untuk penelitian skripsi yang terintegrasi penuh dengan
+                  antarmuka web modern untuk pemantauan dan kendali jarak jauh secara real-time.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         AREA PORTOFOLIO
+         ==================================================================== -->
+    <div id="portofolio">
+
+      <!-- ==================================================================
+           3. SECTION "APA YANG SAYA KERJAKAN" (1 BARIS 3 KOTAK MENYAMPING)
+           ================================================================== -->
+      <section id="keahlian"
+        class="section-surface theme-surface relative py-16 sm:py-24 border-b border-[var(--border-subtle)]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-14">
+            <div>
+              <p class="font-mono-tech text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--accent)] mb-2.5">
+                PORTOFOLIO &amp; KEAHLIAN
+              </p>
+              <h2 data-split-words
+                class="font-display font-extrabold uppercase text-[1.7rem] sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
+                APA YANG SAYA KERJAKAN
+              </h2>
+            </div>
+            <p class="max-w-sm text-[13px] sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+              Tiga fokus utama yang saling terhubung — perangkat keras pintar, pengembangan web, hingga desain grafis
+              &amp; bisnis.
+            </p>
+          </div>
+
+          <div
+            class="flex md:hidden items-center justify-end mb-2.5 text-[10px] font-mono-tech uppercase tracking-[0.18em] text-[var(--accent)]">
+            <span class="inline-flex items-center gap-1">
+              <span>Geser ke samping</span>
+              <i data-lucide="arrow-right" class="w-3 h-3" stroke-width="2"></i>
+            </span>
+          </div>
+
+          <!-- HP: Horizontal Swipe Lega | Desktop: 1 Baris 3 Kotak Menyamping + Folder Hasil Karya -->
+          <div
+            class="skills-grid mobile-h-rail md:grid md:grid-cols-3 gap-4 md:gap-6 -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0">
+
+            <!-- Kartu 1: IoT (Klik Folder untuk Lihat Hasil IoT) -->
+            <article
+              class="skill-card theme-surface group w-[78vw] max-w-[295px] md:w-auto md:max-w-none shrink-0 snap-start rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 min-h-[280px]">
+              <div class="flex flex-col items-center text-center space-y-3 pt-1">
+                <div class="skill-icon-box w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center">
+                  <i data-lucide="cpu" class="w-6 h-6 sm:w-7 sm:h-7" stroke-width="1.4"></i>
+                </div>
+                <h3 class="font-display font-bold uppercase text-sm tracking-[0.06em] text-[var(--text-primary)]">
+                  INTERNET OF THINGS (IoT)
+                </h3>
+                <p class="text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  Integrasi mikrokontroler, Solid State Relay (SSR), sensor, dan kendali perangkat keras berbasis web.
+                </p>
+              </div>
+
+              <!-- Tombol Folder Hasil IoT -->
+              <button type="button" data-open-folder="iot" class="mini-folder-btn"
+                aria-label="Buka folder hasil proyek IoT">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="mini-thumb-stack" aria-hidden="true">
+                    <img src="assets/iot/WhatsApp Image 2026-12-02 at 22.28.19.jpeg" alt="" />
+                    <img src="assets/iot/iot-players-mdo-dashboard.jpg" alt="" />
+                  </div>
+                  <p
+                    class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent)] truncate">
+                    Folder IoT</p>
+                </div>
+                <i data-lucide="folder-open" class="w-4 h-4 text-[var(--accent)] shrink-0" stroke-width="1.8"></i>
+              </button>
+            </article>
+
+            <!-- Kartu 2: Full-Stack Web (Klik Folder untuk Lihat Proyek Full-Stack) -->
+            <article
+              class="skill-card theme-surface group w-[78vw] max-w-[295px] md:w-auto md:max-w-none shrink-0 snap-start rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 min-h-[280px]">
+              <div class="flex flex-col items-center text-center space-y-3 pt-1">
+                <div class="skill-icon-box w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center">
+                  <i data-lucide="code-2" class="w-6 h-6 sm:w-7 sm:h-7" stroke-width="1.4"></i>
+                </div>
+                <h3 class="font-display font-bold uppercase text-sm tracking-[0.06em] text-[var(--text-primary)]">
+                  FULL-STACK WEB
+                </h3>
+                <p class="text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  Pengembangan aplikasi web menyeluruh dari frontend interaktif hingga backend real-time Socket.IO &amp;
+                  database.
+                </p>
+              </div>
+
+              <!-- Tombol Folder Proyek Full-Stack -->
+              <button type="button" data-open-folder="project-saya" class="mini-folder-btn"
+                aria-label="Buka folder proyek Full-Stack Web">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="mini-thumb-stack" aria-hidden="true">
+                    <img src="assets/project-saya/project-players-mdo-dashboard.jpg" alt="" />
+                    <img src="assets/project-saya/WhatsApp Image 2026-12-02 at 22.27.31.jpeg" alt="" />
+                    <img src="assets/project-saya/project-todolist.jpg" alt="" />
+                  </div>
+                  <p
+                    class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent)] truncate">
+                    Folder Proyek</p>
+                </div>
+                <i data-lucide="folder-open" class="w-4 h-4 text-[var(--accent)] shrink-0" stroke-width="1.8"></i>
+              </button>
+            </article>
+
+            <!-- Kartu 3: Desain Grafis & Bisnis (Klik Folder untuk Lihat Bisnis & Desain) -->
+            <article
+              class="skill-card theme-surface group w-[78vw] max-w-[295px] md:w-auto md:max-w-none shrink-0 snap-start rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5 min-h-[280px]">
+              <div class="flex flex-col items-center text-center space-y-3 pt-1">
+                <div class="skill-icon-box w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center">
+                  <i data-lucide="palette" class="w-6 h-6 sm:w-7 sm:h-7" stroke-width="1.4"></i>
+                </div>
+                <h3 class="font-display font-bold uppercase text-sm tracking-[0.06em] text-[var(--text-primary)]">
+                  DESAIN GRAFIS &amp; BISNIS
+                </h3>
+                <p class="text-xs sm:text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  Identitas visual modern (Canva Certified), materi event turnamen, serta manajemen operasional bisnis
+                  nyata.
+                </p>
+              </div>
+
+              <!-- Tombol Folder Bisnis & Desain -->
+              <button type="button" data-open-folder="bisnis-rental" class="mini-folder-btn"
+                aria-label="Buka folder dokumentasi bisnis dan desain">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="mini-thumb-stack" aria-hidden="true">
+                    <img src="assets/bisnis-rental/WhatsApp Image 2026-12-02 at 22.27.44 (1).jpeg" alt="" />
+                    <img src="assets/bisnis-rental/WhatsApp Image 2026-12-02 at 22.27.45.jpeg" alt="" />
+                    <img src="assets/sertifikat/sertifikat-canva-graphic-design.jpg" alt="" />
+                  </div>
+                  <p
+                    class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent)] truncate">
+                    Folder Bisnis</p>
+                </div>
+                <i data-lucide="folder-open" class="w-4 h-4 text-[var(--accent)] shrink-0" stroke-width="1.8"></i>
+              </button>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           4. SECTION "PENGALAMAN & BISNIS" (MENYAMPING DI HP & DESKTOP)
+           ================================================================== -->
+      <section id="pengalaman"
+        class="section-surface theme-surface relative py-16 sm:py-24 border-b border-[var(--border-subtle)]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-14">
+            <div>
+              <p class="font-mono-tech text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--accent)] mb-2.5">
+                REKAM JEJAK NYATA
+              </p>
+              <h2 data-split-words
+                class="font-display font-extrabold uppercase text-[1.7rem] sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
+                PENGALAMAN &amp; BISNIS
+              </h2>
+            </div>
+            <p class="max-w-sm text-[13px] sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+              Disiplin sistem informasi perbankan berpadu dengan pengelolaan bisnis mandiri.
+            </p>
+          </div>
+
+          <div
+            class="flex md:hidden items-center justify-end mb-2.5 text-[10px] font-mono-tech uppercase tracking-[0.18em] text-[var(--accent)]">
+            <span class="inline-flex items-center gap-1">
+              <span>Geser ke samping</span>
+              <i data-lucide="arrow-right" class="w-3 h-3" stroke-width="2"></i>
+            </span>
+          </div>
+
+          <!-- HP: Horizontal Swipe Lega | Desktop: 2 Kotak Menyamping -->
+          <div
+            class="experience-grid mobile-h-rail md:grid md:grid-cols-2 gap-4 md:gap-8 -mx-5 px-5 md:mx-0 md:px-0 pb-2 md:pb-0">
+
+            <!-- Pengalaman A: Bank BSG -->
+            <article
+              class="exp-card theme-surface w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <h3
+                    class="font-display font-extrabold text-lg sm:text-2xl leading-snug tracking-[-0.02em] text-[var(--text-primary)]">
+                    Bank BSG (Bank SulutGo)
+                  </h3>
+                  <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.1em] text-[var(--accent)]">
+                    Divisi Sistem Informasi (SI)
+                  </p>
+                </div>
+
+                <p class="text-[13px] sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                  Pengalaman magang profesional di lingkungan perbankan pada <strong
+                    class="font-semibold text-[var(--text-primary)]">Divisi Sistem Informasi (SI)</strong> — mendukung
+                  tata kelola sistem digital dan standar keandalan IT perbankan.
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-3 py-1 rounded-lg text-[11px] font-semibold border border-[var(--border-subtle)] text-[var(--text-secondary)]">Sistem
+                    Informasi</span>
+                  <span
+                    class="px-3 py-1 rounded-lg text-[11px] font-semibold border border-[var(--border-subtle)] text-[var(--text-secondary)]">Perbankan</span>
+                </div>
+                <button type="button" data-open-folder="bank-bsg" class="mini-folder-btn"
+                  aria-label="Buka dokumentasi magang Bank BSG">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="mini-thumb-stack" aria-hidden="true">
+                      <img src="assets/bankBSG/WhatsApp Image 2026-12-02 at 22.28.20.jpeg" alt="" />
+                      <img src="assets/bankBSG/WhatsApp Image 2026-12-02 at 22.28.21.jpeg" alt="" />
+                      <img src="assets/bankBSG/WhatsApp Image 2026-12-02 at 22.28.22.jpeg" alt="" />
+                    </div>
+                    <p
+                      class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent)] truncate">
+                      Dokumentasi Bank BSG</p>
+                  </div>
+                  <i data-lucide="folder-open" class="w-4 h-4 text-[var(--accent)] shrink-0" stroke-width="1.8"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Pengalaman B: Rental PS PLAYERS.MDO -->
+            <article
+              class="exp-card theme-surface w-[82vw] max-w-[330px] md:w-auto md:max-w-none shrink-0 snap-start rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="space-y-4">
+                <div class="space-y-1.5">
+                  <h3
+                    class="font-display font-extrabold text-lg sm:text-2xl leading-snug tracking-[-0.02em] text-[var(--text-primary)]">
+                    Rental PS &ldquo;PLAYERS.MDO&rdquo;
+                  </h3>
+                  <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.1em] text-[var(--accent)]">
+                    Usaha Rental PlayStation — Manado
+                  </p>
+                </div>
+
+                <p class="text-[13px] sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                  Membangun dan mengelola usaha rental PlayStation <strong
+                    class="font-semibold text-[var(--text-primary)]">PLAYERS.MDO</strong> — mulai dari operasional
+                  harian, perawatan konsol, sistem billing IoT buatan sendiri, hingga kenyamanan pelanggan.
+                </p>
+              </div>
+
+              <div class="space-y-3">
+                <div class="flex flex-wrap gap-2">
+                  <span
+                    class="px-3 py-1 rounded-lg text-[11px] font-semibold border border-[var(--border-subtle)] text-[var(--text-secondary)]">PLAYERS.MDO</span>
+                  <span
+                    class="px-3 py-1 rounded-lg text-[11px] font-semibold border border-[var(--border-subtle)] text-[var(--text-secondary)]">Manajemen
+                    Bisnis</span>
+                </div>
+                <button type="button" data-open-folder="bisnis-rental" class="mini-folder-btn"
+                  aria-label="Buka dokumentasi bisnis PLAYERS.MDO">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="mini-thumb-stack" aria-hidden="true">
+                      <img src="assets/bisnis-rental/WhatsApp Image 2026-12-02 at 22.27.44 (1).jpeg" alt="" />
+                      <img src="assets/bisnis-rental/WhatsApp Image 2026-12-02 at 22.27.45.jpeg" alt="" />
+                      <img src="assets/bisnis-rental/WhatsApp Image 2026-12-02 at 22.27.47.jpeg" alt="" />
+                    </div>
+                    <p
+                      class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--accent)] truncate">
+                      Dokumentasi PLAYERS.MDO</p>
+                  </div>
+                  <i data-lucide="folder-open" class="w-4 h-4 text-[var(--accent)] shrink-0" stroke-width="1.8"></i>
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           5. SECTION "EDUCATION" (MENYAMPING DI HP & DESKTOP)
+           ================================================================== -->
+      <section id="pendidikan"
+        class="section-surface theme-surface relative py-16 sm:py-24 border-b border-[var(--border-subtle)]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-14">
+            <div>
+              <p class="font-mono-tech text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--accent)] mb-2.5">
+                RIWAYAT PENDIDIKAN
+              </p>
+              <h2 data-split-words
+                class="font-display font-extrabold uppercase text-[1.7rem] sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
+                EDUCATION
+              </h2>
+            </div>
+
+          </div>
+
+          <!-- LAYOUT EDUCATION: Kiri 2x2 (Baris 1: SD & SMP | Baris 2: SMA & Kuliah), Kanan Kosong (Slot Rahasia) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+            <!-- SISI KIRI: 4 Pendidikan tersusun 2x2 (SD & SMP di atas, SMA & Kuliah di bawah) -->
+            <div class="education-grid lg:col-span-6 grid grid-cols-2 gap-5 sm:gap-7">
+
+              <!-- SD Negeri 12 -->
+              <article data-edu-key="sd" draggable="true"
+                class="edu-card theme-surface rounded-2xl py-3 sm:py-4 flex flex-col justify-start">
+                <div class="space-y-1.5">
+                  <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Sekolah Dasar
+                  </p>
+                  <h3
+                    class="font-display font-extrabold text-base sm:text-lg leading-snug text-[var(--text-primary)] transition-colors">
+                    SD Negeri 12 Manado
+                  </h3>
+
+                </div>
+              </article>
+
+              <!-- SMP Negeri 5 Manado -->
+              <article data-edu-key="smp" draggable="true"
+                class="edu-card theme-surface rounded-2xl py-3 sm:py-4 flex flex-col justify-start">
+                <div class="space-y-1.5">
+                  <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Sekolah
+                    Menengah Pertama</p>
+                  <h3
+                    class="font-display font-extrabold text-base sm:text-lg leading-snug text-[var(--text-primary)] transition-colors">
+                    SMP Negeri 5 Manado
+                  </h3>
+
+                </div>
+              </article>
+
+              <!-- SMA Negeri 7 Manado (Di bawah SD) -->
+              <article data-edu-key="sma" draggable="true"
+                class="edu-card theme-surface rounded-2xl py-3 sm:py-4 flex flex-col justify-start">
+                <div class="space-y-1.5">
+                  <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Sekolah
+                    Menengah Atas</p>
+                  <h3
+                    class="font-display font-extrabold text-base sm:text-lg leading-snug text-[var(--text-primary)] transition-colors">
+                    SMA Negeri 7 Manado
+                  </h3>
+
+                </div>
+              </article>
+
+              <!-- Universitas Sam Ratulangi Manado — Informatika (Di bawah SMP) -->
+              <article data-edu-key="kuliah"
+                class="edu-card edu-card-active theme-surface rounded-2xl py-3 sm:py-4 flex flex-col justify-start">
+                <div class="space-y-2">
+                  <span
+                    class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-glass)]">
+                    Jurusan Informatika
+                  </span>
+                  <h3 class="font-display font-extrabold text-base sm:text-lg leading-snug text-[var(--text-primary)]">
+                    Universitas Sam Ratulangi Manado
+                  </h3>
+                  <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+                    Mendalami pemrograman, IoT, sistem informasi, dan rekayasa aplikasi web.
+                  </p>
+                </div>
+              </article>
+
+            </div>
+
+            <!-- SISI KANAN: KARTU PESAN TERKUNCI (PIN / PENGGABUNGAN) <-> PANEL KENANGAN -->
+            <div class="lg:col-span-6">
+
+              <!-- Tampilan Default: Pesan Terkunci + Kotak PIN -->
+              <div id="secret-lock-card"
+                class="secret-memory-panel theme-surface rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[280px] space-y-5">
+                <div
+                  class="w-14 h-14 rounded-2xl bg-[var(--accent-soft)] border border-[var(--border-glass)] text-[var(--accent)] flex items-center justify-center">
+                  <i data-lucide="lock" class="w-6 h-6" stroke-width="1.6"></i>
+                </div>
+
+                <div class="space-y-2 max-w-sm">
+                  <p class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--accent)]">
+                    PESAN TERKUNCI
+                  </p>
+                  <h3 class="font-display font-extrabold text-xl sm:text-2xl text-[var(--text-primary)]">
+                    Ruang Kenangan Terkunci
+                </div>
+
+                <form id="secret-pin-form" class="w-full max-w-xs space-y-2.5" autocomplete="off">
+                  <div class="flex items-center gap-2">
+                    <input id="secret-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••••"
+                      aria-label="Masukkan 6 digit PIN"
+                      class="secret-pin-input w-full h-11 rounded-xl px-4 font-mono-tech text-sm font-bold" />
+                    <button type="submit"
+                      class="btn-primary h-11 px-5 rounded-xl text-xs font-bold uppercase tracking-[0.12em] shrink-0">
+                      Buka
+                    </button>
+                  </div>
+                  <p id="secret-pin-error" class="min-h-[16px] text-[11px] font-medium text-rose-400"
+                    aria-live="polite"></p>
+                </form>
+              </div>
+
+              <!-- Tampilan Terbuka: 16 Foto + Pesan Lengkap -->
+              <div id="secret-memory-panel"
+                class="secret-memory-panel theme-surface hidden rounded-3xl p-5 sm:p-6 space-y-5" aria-hidden="true">
+                <!-- Header Panel Rahasia -->
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <p class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--accent)]">
+                      KENANGAN TERSIMPAN
+                    </p>
+                    <h3
+                      class="font-serif-editorial italic text-2xl sm:text-3xl text-[var(--text-primary)] leading-tight mt-0.5">
+                      Untuk Putri
+                    </h3>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <span id="secret-photo-counter"
+                      class="font-mono-tech text-[10px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent)]">
+                      1 / 16
+                    </span>
+                    <button id="secret-panel-close" type="button" aria-label="Tutup kenangan"
+                      class="btn-secondary w-8 h-8 rounded-full inline-flex items-center justify-center">
+                      <i data-lucide="x" class="w-4 h-4" stroke-width="2"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Slider Foto (16 Foto dari assets/putrisatikens/) -->
+                <div id="secret-photo-stage"
+                  class="secret-photo-stage rounded-2xl aspect-[4/3] bg-black/30 border border-[var(--border-glass)]">
+                  <img id="secret-photo-img" src="" alt="Kenangan" class="secret-photo-img" />
+
+                  <button id="secret-photo-prev" type="button" aria-label="Foto sebelumnya"
+                    class="btn-secondary absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full inline-flex items-center justify-center">
+                    <i data-lucide="chevron-left" class="w-4 h-4" stroke-width="2"></i>
+                  </button>
+
+                  <button id="secret-photo-next" type="button" aria-label="Foto berikutnya"
+                    class="btn-secondary absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full inline-flex items-center justify-center">
+                    <i data-lucide="chevron-right" class="w-4 h-4" stroke-width="2"></i>
+                  </button>
+                </div>
+
+                <!-- Pesan dari assets/putrisatikens/pesan.txt -->
+                <div id="secret-letter-body"
+                  class="secret-letter-scroll pr-2 space-y-2.5 text-xs sm:text-[13.5px] leading-relaxed text-[var(--text-secondary)]"
+                  data-lenis-prevent></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           6. SECTION "SERTIFIKAT & GALERI FOTO" (4 FOLDER 3D INTERAKTIF)
+           Hover: Foto terangkat! Klik: Terbuka 1 foto & bisa disorong kanan/kiri!
+           ================================================================== -->
+      <section id="galeri"
+        class="section-surface theme-surface relative py-16 sm:py-24 border-b border-[var(--border-subtle)]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-14">
+            <div>
+              <p class="font-mono-tech text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--accent)] mb-2.5">
+                ARSIP &amp; DOKUMENTASI
+              </p>
+              <h2 data-split-words
+                class="font-display font-extrabold uppercase text-[1.7rem] sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)]">
+                SERTIFIKAT &amp; GALERI FOTO
+              </h2>
+            </div>
+            <p class="max-w-sm text-[13px] sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+              Arahkan kursor untuk mengintip foto terangkat, lalu klik folder untuk membuka &amp; sorong foto ke
+              kanan/kiri.
+            </p>
+          </div>
+
+          <!-- 4 FOLDER 3D INTERAKTIF MENYAMPING (2x2 di HP, 2x2 Lega di Desktop) -->
+          <div class="folders-grid grid grid-cols-2 gap-3 sm:gap-6 lg:gap-8">
+
+            <!-- FOLDER: SERTIFIKAT -->
+            <button type="button" data-open-folder="sertifikat"
+              class="folder-trigger theme-surface group rounded-3xl p-4 sm:p-8 flex flex-col justify-between"
+              aria-label="Buka folder foto sertifikat">
+              <div class="folder-stage" aria-hidden="true">
+                <div class="folder-back">
+                  <div class="folder-tab"></div>
+                </div>
+
+                <div class="folder-photos">
+                  <div class="folder-photo folder-photo-1">
+                    <img src="assets/sertifikat/sertifikat-canva-graphic-design.jpg"
+                      alt="Sertifikat Canva Graphic Design" />
+                  </div>
+                  <div class="folder-photo folder-photo-2">
+                    <img src="assets/sertifikat/sertifikat-komdigi-ethical-hacker.jpg"
+                      alt="Sertifikat Komdigi Ethical Hacker" />
+                  </div>
+                  <div class="folder-photo folder-photo-3">
+                    <img src="assets/sertifikat/sertifikat-juara2-pes2026.jpg" alt="Sertifikat Juara 2 PES 2026" />
+                  </div>
+                </div>
+
+                <div class="folder-front">
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="w-6 h-6 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[var(--accent-soft)] border border-[var(--border-glass)] text-[var(--accent)] flex items-center justify-center">
+                      <i data-lucide="award" class="w-3.5 h-3.5 sm:w-4 sm:h-4" stroke-width="1.75"></i>
+                    </span>
+                    <i data-lucide="arrow-up-right"
+                      class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors"
+                      stroke-width="1.75"></i>
+                  </div>
+                  <div>
+                    <p
+                      class="font-display font-extrabold text-[11px] sm:text-base uppercase tracking-[0.05em] text-[var(--text-primary)]">
+                      Sertifikat
+                    </p>
+                    <p class="hidden sm:block text-[11px] text-[var(--text-secondary)] mt-0.5">
+                      Klik &amp; sorong kiri/kanan
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 sm:pt-4 w-full text-center">
+                <p class="text-[10.5px] sm:text-[13px] leading-snug text-[var(--text-secondary)]">
+                  Komdigi DTS, Cybersecurity, Canva Design &amp; Turnamen PES.
+                </p>
+              </div>
+            </button>
+
+            <!-- FOLDER: FOTO SAYA -->
+            <button type="button" data-open-folder="foto-saya"
+              class="folder-trigger theme-surface group rounded-3xl p-4 sm:p-8 flex flex-col justify-between"
+              aria-label="Buka folder foto personal Christopher">
+              <div class="folder-stage" aria-hidden="true">
+                <div class="folder-back">
+                  <div class="folder-tab"></div>
+                </div>
+
+                <div class="folder-photos">
+                  <div class="folder-photo folder-photo-1">
+                    <img src="assets/foto-saya/foto-2.jpg" alt="Potret Outdoor Christopher" />
+                  </div>
+                  <div class="folder-photo folder-photo-2">
+                    <img src="assets/foto-saya/foto-1.jpg" alt="Foto Golden Hour Christopher" />
+                  </div>
+                  <div class="folder-photo folder-photo-3">
+                    <img src="assets/foto-saya/foto-3.jpg" alt="Potret Monokrom Christopher" />
+                  </div>
+                </div>
+
+                <div class="folder-front">
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="w-6 h-6 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[var(--accent-soft)] border border-[var(--border-glass)] text-[var(--accent)] flex items-center justify-center">
+                      <i data-lucide="images" class="w-3.5 h-3.5 sm:w-4 sm:h-4" stroke-width="1.75"></i>
+                    </span>
+                    <i data-lucide="arrow-up-right"
+                      class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors"
+                      stroke-width="1.75"></i>
+                  </div>
+                  <div>
+                    <p
+                      class="font-display font-extrabold text-[11px] sm:text-base uppercase tracking-[0.05em] text-[var(--text-primary)]">
+                      Foto Saya
+                    </p>
+                    <p class="hidden sm:block text-[11px] text-[var(--text-secondary)] mt-0.5">
+                      Klik &amp; sorong kiri/kanan
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 sm:pt-4 w-full text-center">
+                <p class="text-[10.5px] sm:text-[13px] leading-snug text-[var(--text-secondary)]">
+                  Potret personal, momen keseharian &amp; dokumentasi pribadi.
+                </p>
+              </div>
+            </button>
+
+            <!-- FOLDER: BANK BSG -->
+            <button type="button" data-open-folder="bank-bsg"
+              class="folder-trigger theme-surface group rounded-3xl p-4 sm:p-8 flex flex-col justify-between"
+              aria-label="Buka folder foto magang Bank BSG">
+              <div class="folder-stage" aria-hidden="true">
+                <div class="folder-back">
+                  <div class="folder-tab"></div>
+                </div>
+
+                <div class="folder-photos">
+                  <div class="folder-photo folder-photo-1">
+                    <img src="assets/bankBSG/WhatsApp Image 2026-12-02 at 22.28.20.jpeg" alt="Dokumentasi Bank BSG 1" />
+                  </div>
+                  <div class="folder-photo folder-photo-2">
+                    <img src="assets/bankBSG/WhatsApp Image 2026-12-02 at 22.28.21.jpeg" alt="Dokumentasi Bank BSG 2" />
+                  </div>
+                  <div class="folder-photo folder-photo-3">
+                    <img src="assets/bankBSG/WhatsApp Image 2026-12-02 at 22.28.22.jpeg" alt="Dokumentasi Bank BSG 3" />
+                  </div>
+                </div>
+
+                <div class="folder-front">
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="w-6 h-6 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[var(--accent-soft)] border border-[var(--border-glass)] text-[var(--accent)] flex items-center justify-center">
+                      <i data-lucide="landmark" class="w-3.5 h-3.5 sm:w-4 sm:h-4" stroke-width="1.75"></i>
+                    </span>
+                    <i data-lucide="arrow-up-right"
+                      class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors"
+                      stroke-width="1.75"></i>
+                  </div>
+                  <div>
+                    <p
+                      class="font-display font-extrabold text-[11px] sm:text-base uppercase tracking-[0.05em] text-[var(--text-primary)]">
+                      Bank BSG
+                    </p>
+                    <p class="hidden sm:block text-[11px] text-[var(--text-secondary)] mt-0.5">
+                      Klik &amp; sorong kiri/kanan
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 sm:pt-4 w-full text-center">
+                <p class="text-[10.5px] sm:text-[13px] leading-snug text-[var(--text-secondary)]">
+                  Dokumentasi pengalaman magang Divisi Sistem Informasi Bank BSG.
+                </p>
+              </div>
+            </button>
+
+            <!-- FOLDER: PLAYERS.MDO -->
+            <button type="button" data-open-folder="bisnis-rental"
+              class="folder-trigger theme-surface group rounded-3xl p-4 sm:p-8 flex flex-col justify-between"
+              aria-label="Buka folder foto bisnis rental PLAYERS.MDO">
+              <div class="folder-stage" aria-hidden="true">
+                <div class="folder-back">
+                  <div class="folder-tab"></div>
+                </div>
+
+                <div class="folder-photos">
+                  <div class="folder-photo folder-photo-1">
+                    <img src="assets/bisnis-rental/WhatsApp Image 2026-12-02 at 22.27.44 (1).jpeg"
+                      alt="PLAYERS.MDO 1" />
+                  </div>
+                  <div class="folder-photo folder-photo-2">
+                    <img src="assets/bisnis-rental/WhatsApp Image 2026-12-02 at 22.27.45.jpeg" alt="PLAYERS.MDO 2" />
+                  </div>
+                  <div class="folder-photo folder-photo-3">
+                    <img src="assets/bisnis-rental/WhatsApp Image 2026-12-02 at 22.27.47.jpeg" alt="PLAYERS.MDO 3" />
+                  </div>
+                </div>
+
+                <div class="folder-front">
+                  <div class="flex items-center justify-between">
+                    <span
+                      class="w-6 h-6 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-[var(--accent-soft)] border border-[var(--border-glass)] text-[var(--accent)] flex items-center justify-center">
+                      <i data-lucide="gamepad-2" class="w-3.5 h-3.5 sm:w-4 sm:h-4" stroke-width="1.75"></i>
+                    </span>
+                    <i data-lucide="arrow-up-right"
+                      class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors"
+                      stroke-width="1.75"></i>
+                  </div>
+                  <div>
+                    <p
+                      class="font-display font-extrabold text-[11px] sm:text-base uppercase tracking-[0.05em] text-[var(--text-primary)]">
+                      PLAYERS.MDO
+                    </p>
+                    <p class="hidden sm:block text-[11px] text-[var(--text-secondary)] mt-0.5">
+                      Klik &amp; sorong kiri/kanan
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 sm:pt-4 w-full text-center">
+                <p class="text-[10.5px] sm:text-[13px] leading-snug text-[var(--text-secondary)]">
+                  Dokumentasi ruang usaha &amp; operasional Rental PS PLAYERS.MDO.
+                </p>
+              </div>
+            </button>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ====================================================================
+         7. OVERSIZED STATEMENT BANNER (TIPOGRAFI RAKSASA POSTER)
+         ==================================================================== -->
+    <section aria-label="Pernyataan Personal Branding"
+      class="statement-section editorial-grid-bg theme-surface relative py-16 sm:py-28 lg:py-36 overflow-hidden border-b border-[var(--border-subtle)]">
+      <div
+        class="hero-ambient-orb absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[280px] rounded-full opacity-75"
+        aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 text-center">
+        <div class="inline-flex items-center gap-3 mb-5 sm:mb-8">
+          <span class="w-8 sm:w-12 h-px bg-[var(--border-glass)]"></span>
+          <span
+            class="font-mono-tech text-[10px] sm:text-xs font-bold uppercase tracking-[0.26em] text-[var(--text-muted)]">
+            CHRISTOPHER ALEXANDER KHOW
+          </span>
+          <span class="w-8 sm:w-12 h-px bg-[var(--border-glass)]"></span>
+        </div>
+
+        <div class="statement-wrap space-y-2 sm:space-y-4 select-none">
+          <p data-split-words class="statement-line-1 font-display font-extrabold uppercase">
+            TECH &amp; BUSINESS
+          </p>
+          <p data-split-words class="statement-line-2 font-editorial font-extrabold uppercase">
+            IS MY PASSION
+          </p>
+        </div>
+
+        <div
+          class="mt-7 sm:mt-10 flex items-center justify-center gap-3 sm:gap-4 font-mono-tech text-[10px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[var(--text-secondary)]">
+          <span>IoT</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
+          <span>FULL-STACK</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
+          <span>DESAIN GRAFIS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. SECTION "TERHUBUNG DENGAN SAYA" / CONTACT
+         ==================================================================== -->
+    <section id="kontak" class="section-surface theme-surface relative pt-16 sm:pt-24 pb-12 md:pb-14">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+        <div class="max-w-2xl mb-8 sm:mb-12">
+          <p class="font-mono-tech text-[11px] font-bold uppercase tracking-[0.22em] text-[var(--accent)] mb-2.5">
+            CONTACT &amp; MEDIA SOSIAL
+          </p>
+          <h2 data-split-words
+            class="font-display font-extrabold uppercase text-[1.7rem] sm:text-4xl lg:text-5xl leading-[1.06] tracking-[-0.03em] text-[var(--text-primary)] mb-3">
+            TERHUBUNG DENGAN SAYA
+          </h2>
+          <p class="text-[13px] sm:text-base leading-relaxed text-[var(--text-secondary)]">
+            Punya ide proyek IoT, pengembangan aplikasi web, desain grafis, atau kolaborasi bisnis? Pilih platform di
+            bawah ini untuk langsung menyapa saya.
+          </p>
+        </div>
+
+        <!-- 5 KARTU MEDIA SOSIAL MENYAMPING (2-col rapi di HP, 3-col Tablet, 5-col Desktop) -->
+        <div class="social-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-14 sm:mb-20">
+
+          <!-- 1. TIKTOK -->
+          <a href="https://www.tiktok.com/@christopherkhow" target="_blank" rel="noopener noreferrer"
+            class="social-card theme-surface group rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[124px] sm:min-h-[154px]">
+            <div class="w-full flex items-center justify-between">
+              <span
+                class="social-icon-wrap w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg shrink-0">
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+              </span>
+              <i data-lucide="arrow-up-right" class="social-arrow w-4 h-4 text-[var(--text-muted)]"
+                stroke-width="1.75"></i>
+            </div>
+            <div class="text-left">
+              <p
+                class="font-display font-bold text-xs sm:text-sm uppercase tracking-[0.06em] text-[var(--text-primary)]">
+                TikTok</p>
+              <p class="text-[11px] sm:text-xs text-[var(--text-secondary)] mt-0.5 break-words">christopher khow</p>
+            </div>
+          </a>
+
+          <!-- 2. FACEBOOK -->
+          <a href="https://www.facebook.com/christopheralexanderkhow" target="_blank" rel="noopener noreferrer"
+            class="social-card theme-surface group rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[124px] sm:min-h-[154px]">
+            <div class="w-full flex items-center justify-between">
+              <span
+                class="social-icon-wrap w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg shrink-0">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </span>
+              <i data-lucide="arrow-up-right" class="social-arrow w-4 h-4 text-[var(--text-muted)]"
+                stroke-width="1.75"></i>
+            </div>
+            <div class="text-left">
+              <p
+                class="font-display font-bold text-xs sm:text-sm uppercase tracking-[0.06em] text-[var(--text-primary)]">
+                Facebook</p>
+              <p class="text-[11px] sm:text-xs text-[var(--text-secondary)] mt-0.5 break-words">Christopher Alexander
+                Khow</p>
+            </div>
+          </a>
+
+          <!-- 3. INSTAGRAM -->
+          <a href="https://www.instagram.com/christopherkhow_" target="_blank" rel="noopener noreferrer"
+            class="social-card theme-surface group rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[124px] sm:min-h-[154px]">
+            <div class="w-full flex items-center justify-between">
+              <span
+                class="social-icon-wrap w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg shrink-0">
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </span>
+              <i data-lucide="arrow-up-right" class="social-arrow w-4 h-4 text-[var(--text-muted)]"
+                stroke-width="1.75"></i>
+            </div>
+            <div class="text-left">
+              <p
+                class="font-display font-bold text-xs sm:text-sm uppercase tracking-[0.06em] text-[var(--text-primary)]">
+                Instagram</p>
+              <p class="text-[11px] sm:text-xs text-[var(--text-secondary)] mt-0.5 break-words">@christopherkhow_</p>
+            </div>
+          </a>
+
+          <!-- 4. WHATSAPP -->
+          <a href="https://wa.me/6289509493456?text=Halo%20Christopher%2C%20saya%20menghubungi%20dari%20website%20portofolio%20Anda."
+            target="_blank" rel="noopener noreferrer"
+            class="social-card theme-surface group rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[124px] sm:min-h-[154px]">
+            <div class="w-full flex items-center justify-between">
+              <span
+                class="social-icon-wrap w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg shrink-0">
+                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              </span>
+              <i data-lucide="arrow-up-right" class="social-arrow w-4 h-4 text-[var(--text-muted)]"
+                stroke-width="1.75"></i>
+            </div>
+            <div class="text-left">
+              <p
+                class="font-display font-bold text-xs sm:text-sm uppercase tracking-[0.06em] text-[var(--text-primary)]">
+                WhatsApp</p>
+              <p class="text-[11px] sm:text-xs text-[var(--text-secondary)] mt-0.5 break-words">0895-0949-3456</p>
+            </div>
+          </a>
+
+          <!-- 5. TELEGRAM -->
+          <a href="https://t.me/christopherkhow" target="_blank" rel="noopener noreferrer"
+            class="social-card theme-surface group rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-4 min-h-[116px] sm:min-h-[154px] col-span-2 sm:col-span-2 lg:col-span-1">
+            <div class="w-full flex items-center justify-between">
+              <span
+                class="social-icon-wrap w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-base sm:text-lg shrink-0">
+                <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+              </span>
+              <i data-lucide="arrow-up-right" class="social-arrow w-4 h-4 text-[var(--text-muted)]"
+                stroke-width="1.75"></i>
+            </div>
+            <div class="text-left">
+              <p
+                class="font-display font-bold text-xs sm:text-sm uppercase tracking-[0.06em] text-[var(--text-primary)]">
+                Telegram</p>
+              <p class="text-[11px] sm:text-xs text-[var(--text-secondary)] mt-0.5 break-words">t.me/christopherkhow</p>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- BOTTOM CONTACT BAR / FOOTER (GAYA PILL POSTER) -->
+        <footer
+          class="footer-pill theme-surface rounded-3xl lg:rounded-full px-5 sm:px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)]"></span>
+            <span class="font-display font-bold text-sm sm:text-base tracking-[0.04em] text-[var(--text-primary)]">
+              Christopher Alexander Khow
+            </span>
+          </div>
+
+          <p class="text-xs text-[var(--text-secondary)] text-center order-3 lg:order-2">
+            &copy; 2026 Christopher Alexander Khow
+          </p>
+
+          <div class="flex items-center gap-2.5 order-2 lg:order-3">
+            <a href="https://wa.me/6289509493456" target="_blank" rel="noopener noreferrer"
+              class="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-[0.1em]">
+              <i class="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
+              <span>Kontak Cepat</span>
+            </a>
+
+            <button type="button" data-scroll-to="#top" aria-label="Kembali ke atas halaman"
+              class="btn-secondary inline-flex items-center justify-center w-9 h-9 rounded-full"
+              title="Kembali ke atas">
+              <i data-lucide="arrow-up" class="w-4 h-4" stroke-width="2"></i>
+            </button>
+          </div>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       MODAL SLIDER FOLDER (TERBUKA 1 FOTO BESAR, BISA DISORONG KANAN & KIRI)
+       ====================================================================== -->
+  <div id="folder-modal"
+    class="gallery-modal-backdrop fixed inset-0 z-[80] hidden items-center justify-center p-3 sm:p-6" role="dialog"
+    aria-modal="true" aria-labelledby="folder-modal-title" data-lenis-prevent>
+    <div class="glass-panel theme-surface relative w-full max-w-3xl rounded-3xl overflow-hidden flex flex-col">
+
+      <div class="px-5 sm:px-7 py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
+        <div>
+          <p id="folder-modal-eyebrow"
+            class="font-mono-tech text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+            FOLDER ARSIP
+          </p>
+          <div class="flex items-center gap-2.5 mt-0.5">
+            <h3 id="folder-modal-title"
+              class="font-display font-extrabold text-lg sm:text-2xl uppercase text-[var(--text-primary)]">
+              Sertifikat
+            </h3>
+            <span id="carousel-counter"
+              class="font-mono-tech px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border-glass)]">
+              1 / 3
+            </span>
+          </div>
+        </div>
+
+        <button id="folder-modal-close" type="button"
+          class="btn-secondary w-9 h-9 sm:w-10 sm:h-10 rounded-full inline-flex items-center justify-center shrink-0"
+          aria-label="Tutup galeri folder">
+          <i data-lucide="x" class="w-4 h-4 sm:w-5 sm:h-5" stroke-width="1.75"></i>
+        </button>
+      </div>
+
+      <div class="relative px-3 sm:px-6 pt-5 pb-4">
+        <div id="carousel-viewport" class="carousel-viewport rounded-2xl">
+          <div id="carousel-track" class="carousel-track"></div>
+        </div>
+
+        <button id="carousel-prev" type="button" aria-label="Foto sebelumnya"
+          class="btn-secondary absolute left-5 sm:left-9 top-[44%] -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full inline-flex items-center justify-center z-10">
+          <i data-lucide="chevron-left" class="w-5 h-5" stroke-width="2"></i>
+        </button>
+
+        <button id="carousel-next" type="button" aria-label="Foto berikutnya"
+          class="btn-secondary absolute right-5 sm:right-9 top-[44%] -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full inline-flex items-center justify-center z-10">
+          <i data-lucide="chevron-right" class="w-5 h-5" stroke-width="2"></i>
+        </button>
+      </div>
+
+      <div
+        class="px-5 sm:px-7 py-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div id="carousel-dots" class="flex items-center gap-2"></div>
+        <p class="text-[11px] text-[var(--text-secondary)] flex items-center gap-1.5">
+          <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-[var(--accent)]" stroke-width="1.75"></i>
+          <span>Geser ke kanan / kiri untuk melihat foto lainnya</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       LIBRARY CDN: LUCIDE, THREE.JS + VANTA.JS 3D, LENIS, GSAP + SCROLLTRIGGER
+       ====================================================================== -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Main Script -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>

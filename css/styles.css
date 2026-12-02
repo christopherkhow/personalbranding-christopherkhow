@@ -1,0 +1,1206 @@
+/* ==========================================================================
+   CHRISTOPHER ALEXANDER KHOW — EDITORIAL SPLIT-GLASS PORTFOLIO (V3 PRO)
+   Preloader Curtain • Vanta.js 3D BG • Floating Glass Pill Nav • 3D Folders
+   ========================================================================== */
+
+/* ---------- 1. THEME PALETTE TOKENS (DARK DEFAULT <-> LIGHT) ---------- */
+:root,
+[data-theme="dark"] {
+  --bg-main: #09090B;
+  --bg-elevated: rgba(14, 17, 24, 0.85);
+  --bg-section-tint: rgba(9, 9, 11, 0.56);
+  --bg-glass: rgba(15, 23, 42, 0.56);
+  --bg-glass-card: rgba(15, 23, 42, 0.52);
+  --bg-glass-nav: rgba(12, 16, 28, 0.62);
+  --bg-pill: rgba(15, 23, 42, 0.72);
+  --bg-modal: rgba(5, 7, 12, 0.90);
+  --bg-preloader: #07080C;
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-glass: rgba(37, 99, 235, 0.34);
+  --border-nav: rgba(148, 163, 184, 0.22);
+  --border-hover: rgba(59, 130, 246, 0.82);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --accent: #2563EB;
+  --accent-deep: #1D4ED8;
+  --accent-soft: rgba(37, 99, 235, 0.18);
+  --accent-glow: rgba(37, 99, 235, 0.34);
+  --accent-on: #FFFFFF;
+
+  --hero-scrim-left: linear-gradient(90deg, rgba(9, 9, 11, 0.90) 0%, rgba(9, 9, 11, 0.68) 54%, rgba(9, 9, 11, 0) 100%);
+  --hero-scrim-bottom: linear-gradient(180deg, rgba(9, 9, 11, 0) 54%, rgba(9, 9, 11, 0.84) 88%, rgba(9, 9, 11, 0.96) 100%);
+  --hero-glass-sheen: linear-gradient(135deg, rgba(37, 99, 235, 0.18) 0%, rgba(15, 23, 42, 0.55) 48%, rgba(9, 9, 11, 0.72) 100%);
+
+  --folder-back: linear-gradient(160deg, #172554 0%, #0F172A 100%);
+  --folder-front: linear-gradient(165deg, rgba(30, 58, 138, 0.65) 0%, rgba(15, 23, 42, 0.86) 100%);
+  --folder-highlight: rgba(147, 197, 253, 0.28);
+
+  --grid-line: rgba(148, 163, 184, 0.05);
+  --shadow-card: 0 20px 50px -24px rgba(0, 0, 0, 0.75);
+  --shadow-pill: 0 18px 44px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="light"] {
+  --bg-main: #FFFFFF;
+  --bg-elevated: rgba(250, 250, 252, 0.88);
+  --bg-section-tint: rgba(255, 255, 255, 0.62);
+  --bg-glass: rgba(255, 255, 255, 0.66);
+  --bg-glass-card: rgba(255, 255, 255, 0.74);
+  --bg-glass-nav: rgba(255, 255, 255, 0.68);
+  --bg-pill: rgba(255, 255, 255, 0.84);
+  --bg-modal: rgba(255, 255, 255, 0.92);
+  --bg-preloader: #FAFAFC;
+
+  --border-subtle: rgba(9, 9, 11, 0.10);
+  --border-glass: rgba(236, 72, 153, 0.28);
+  --border-nav: rgba(9, 9, 11, 0.12);
+  --border-hover: rgba(236, 72, 153, 0.78);
+
+  --text-primary: #09090B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+
+  --accent: #EC4899;
+  --accent-deep: #F43F5E;
+  --accent-soft: rgba(236, 72, 153, 0.12);
+  --accent-glow: rgba(244, 63, 94, 0.24);
+  --accent-on: #FFFFFF;
+
+  --hero-scrim-left: linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.72) 54%, rgba(255, 255, 255, 0) 100%);
+  --hero-scrim-bottom: linear-gradient(180deg, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.86) 90%, rgba(255, 255, 255, 0.96) 100%);
+  --hero-glass-sheen: linear-gradient(135deg, rgba(236, 72, 153, 0.12) 0%, rgba(255, 255, 255, 0.66) 48%, rgba(253, 242, 248, 0.82) 100%);
+
+  --folder-back: linear-gradient(160deg, #FBCFE8 0%, #F4F4F5 100%);
+  --folder-front: linear-gradient(165deg, rgba(255, 255, 255, 0.84) 0%, rgba(253, 242, 248, 0.90) 100%);
+  --folder-highlight: rgba(255, 255, 255, 0.92);
+
+  --grid-line: rgba(9, 9, 11, 0.045);
+  --shadow-card: 0 20px 50px -24px rgba(15, 23, 42, 0.12);
+  --shadow-pill: 0 18px 40px -14px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- 2. BASE, TYPOGRAPHY & VANTA 3D CANVAS ---------- */
+html {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow-x: clip;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-loading {
+  overflow: hidden;
+}
+
+.theme-surface {
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              backdrop-filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-display {
+  font-family: 'Syne', 'Montserrat', sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Montserrat', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.font-poster-condensed {
+  font-family: 'Anton', 'Syne', sans-serif;
+}
+
+/* ---------- 4B. DEDICATED HOME POSTER COVER (DRAMA OWNS MONOCHROME STYLE) ---------- */
+.home-poster-section {
+  position: relative;
+  min-height: 100svh;
+  background: radial-gradient(circle at 50% 44%, rgba(37, 99, 235, 0.08) 0%, rgba(9, 9, 11, 0.94) 58%, #09090B 100%);
+  overflow: hidden;
+}
+
+[data-theme="light"] .home-poster-section {
+  background: radial-gradient(circle at 50% 44%, rgba(236, 72, 153, 0.08) 0%, rgba(255, 255, 255, 0.92) 58%, #FFFFFF 100%);
+}
+
+/* Teks Poster Raksasa Condensed di Belakang Foto Home */
+.home-poster-word {
+  font-family: 'Anton', 'Syne', sans-serif;
+  font-size: clamp(4.6rem, 18.5vw, 16.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+/* Foto PNG Transparan Tanpa Background — Berada di Depan Nama Raksasa! */
+.home-bw-portrait-wrap {
+  position: relative;
+  pointer-events: none;
+}
+
+.home-bw-portrait {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: contrast(1.08) drop-shadow(0 18px 42px rgba(0, 0, 0, 0.72));
+}
+
+[data-theme="light"] .home-bw-portrait {
+  filter: contrast(1.06) drop-shadow(0 16px 34px rgba(15, 23, 42, 0.24));
+}
+
+.home-mini-social {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-glass-nav);
+  border: 1px solid var(--border-nav);
+  color: var(--text-primary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.home-mini-social:hover {
+  transform: translateY(-2px) scale(1.08);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* Vanta.js 3D Animated Background Layer */
+#vanta-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.56;
+  transition: opacity 0.6s ease;
+}
+
+[data-theme="light"] #vanta-bg {
+  opacity: 0.44;
+}
+
+.section-surface {
+  background-color: var(--bg-section-tint);
+}
+
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* ---------- 3. CINEMATIC PRELOADER (FONT ACAK TAPI RAPI) ---------- */
+.preloader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: var(--bg-preloader);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+
+.preloader-progress-track {
+  width: min(320px, 78vw);
+  height: 2px;
+  background-color: var(--border-subtle);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.preloader-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent));
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+
+/* ---------- 4. FLOATING CENTERED TRANSPARENT GLASS PILL NAV ---------- */
+.top-mini-bar {
+  background: linear-gradient(180deg, var(--bg-section-tint) 0%, transparent 100%);
+}
+
+/* Floating Glass Pill (Melayang di Tengah & Transparan) */
+.floating-pill-nav {
+  background-color: var(--bg-glass-nav);
+  border: 1px solid var(--border-nav);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--shadow-pill);
+}
+
+.floating-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  transition: color 0.28s ease, background-color 0.28s ease, transform 0.22s ease;
+  white-space: nowrap;
+}
+
+.floating-nav-link:hover,
+.floating-nav-link:focus-visible {
+  color: var(--text-primary);
+  background-color: var(--accent-soft);
+}
+
+.floating-nav-link.is-active {
+  color: var(--accent-on);
+  background-color: var(--accent);
+  box-shadow: 0 6px 18px -6px var(--accent-glow);
+}
+
+.floating-nav-link:active {
+  transform: scale(0.95);
+}
+
+/* Custom Dark/Light Pill Toggle Switch */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 58px;
+  height: 30px;
+  padding: 3px;
+  border-radius: 9999px;
+  background-color: var(--bg-glass-nav);
+  border: 1px solid var(--border-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-hover);
+}
+
+.theme-toggle:active {
+  transform: scale(0.96);
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  box-shadow: 0 2px 10px var(--accent-glow);
+  transform: translateX(0);
+  transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1),
+              background-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+[data-theme="light"] .theme-toggle-thumb {
+  transform: translateX(28px);
+}
+
+.theme-toggle-icons {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 4.5px;
+  pointer-events: none;
+}
+
+.theme-toggle-icon-dark {
+  color: #FFFFFF;
+  transition: color 0.3s ease;
+}
+
+.theme-toggle-icon-light {
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+[data-theme="light"] .theme-toggle-icon-dark {
+  color: var(--text-muted);
+}
+
+[data-theme="light"] .theme-toggle-icon-light {
+  color: #FFFFFF;
+}
+
+/* ---------- 5. HERO SIGNATURE UNIFIED SPLIT-GLASS POSTER (HP & DESKTOP) ---------- */
+.hero-section {
+  position: relative;
+  background-color: transparent;
+}
+
+.hero-poster-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  background-color: var(--bg-main);
+}
+
+.hero-portrait-img {
+  object-fit: cover;
+  object-position: 50% 34%;
+  filter: contrast(1.04) saturate(1.02);
+  transition: filter 0.45s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] .hero-portrait-img {
+  filter: contrast(1.03) brightness(1.02) saturate(1.0);
+}
+
+/* Scrim pembacaan teks di dalam poster agar kontras tajam di HP & Desktop */
+.hero-poster-scrim-bottom {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 9, 11, 0.45) 0%,
+    rgba(9, 9, 11, 0.06) 28%,
+    rgba(9, 9, 11, 0.14) 52%,
+    rgba(9, 9, 11, 0.78) 78%,
+    rgba(9, 9, 11, 0.94) 100%
+  );
+}
+
+[data-theme="light"] .hero-poster-scrim-bottom {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.04) 26%,
+    rgba(255, 255, 255, 0.08) 52%,
+    rgba(255, 255, 255, 0.80) 78%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+}
+
+.hero-split-glass {
+  background: var(--hero-glass-sheen);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-left: 1px solid var(--border-glass);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="light"] .hero-split-glass {
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.75);
+}
+
+.hero-ambient-orb {
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+/* INTERACTIVE EXPAND-ON-HOVER / TAP BIO CARD DI DALAM POSTER */
+.bio-expand-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-glass-nav);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-radius: 1.25rem;
+  padding: 0.9rem 1.05rem;
+  cursor: pointer;
+  transform-origin: left center;
+  transition: transform 0.42s cubic-bezier(0.34, 1.38, 0.64, 1),
+              border-color 0.32s ease,
+              background-color 0.32s ease,
+              box-shadow 0.42s ease;
+  will-change: transform;
+}
+
+.bio-expand-card:focus {
+  outline: none;
+}
+
+.bio-expand-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.bio-expand-card.is-expanded {
+  transform: scale(1.035) translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: 0 22px 48px -18px var(--accent-glow), 0 0 0 1px var(--border-hover);
+}
+
+.bio-expand-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.35s ease,
+              margin-top 0.35s ease;
+  margin-top: 0;
+}
+
+.bio-expand-card.is-expanded .bio-expand-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0.7rem;
+}
+
+.bio-expand-inner {
+  overflow: hidden;
+}
+
+.bio-expand-icon {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+
+.bio-expand-card.is-expanded .bio-expand-icon {
+  transform: rotate(180deg) scale(1.1);
+  color: var(--accent);
+}
+
+.bio-teaser-line {
+  transition: opacity 0.28s ease;
+}
+
+.bio-expand-card.is-expanded .bio-teaser-line {
+  opacity: 0.65;
+}
+
+/* ---------- 6. MOBILE HORIZONTAL SWIPE RAILS (MENYAMPING, LEGA & RAPI) ---------- */
+.mobile-h-rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mobile-h-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- 7. HIGHLIGHT PHOTO CARDS & BORDERLESS EDITORIAL ITEMS ---------- */
+.glass-panel {
+  background-color: var(--bg-glass-card);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  box-shadow: var(--shadow-card);
+}
+
+/* 3 Kotak Highlight di Bawah Poster About Me (Dengan Foto Transparan + Membesar saat Scroll) */
+.highlight-box {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-glass-card);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.45s ease;
+  will-change: transform;
+}
+
+.highlight-box:hover {
+  transform: translateY(-6px) scale(1.03);
+  border-color: var(--border-hover);
+  box-shadow: 0 26px 54px -22px var(--accent-glow);
+}
+
+.highlight-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.36;
+  transform: scale(1.04);
+  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="light"] .highlight-bg-img {
+  opacity: 0.28;
+}
+
+.highlight-box:hover .highlight-bg-img {
+  opacity: 0.54;
+  transform: scale(1.1);
+}
+
+[data-theme="light"] .highlight-box:hover .highlight-bg-img {
+  opacity: 0.42;
+}
+
+.highlight-bg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0.45) 0%, rgba(9, 9, 11, 0.84) 100%);
+}
+
+[data-theme="light"] .highlight-bg-scrim {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.90) 100%);
+}
+
+/* Tanpa garis kotak — hanya tulisan/konten bersih yang membesar halus saat hover */
+.skill-card {
+  position: relative;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px) scale(1.05);
+}
+
+.skill-icon-box {
+  border: 1px solid var(--border-glass);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.35s ease,
+              color 0.35s ease,
+              border-color 0.35s ease;
+}
+
+.skill-card:hover .skill-icon-box {
+  background-color: var(--accent);
+  color: var(--accent-on);
+  border-color: var(--accent);
+  transform: scale(1.08);
+}
+
+/* Mini Interactive Folder Strip di dalam kartu "Apa Yang Saya Kerjakan" & "Pengalaman" */
+.mini-folder-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.9rem;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.mini-folder-btn:hover,
+.mini-folder-btn:focus-visible {
+  border-color: var(--accent);
+  background-color: var(--bg-glass-nav);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -14px var(--accent-glow);
+  outline: none;
+}
+
+.mini-thumb-stack {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mini-thumb-stack img {
+  width: 28px;
+  height: 22px;
+  object-fit: cover;
+  border-radius: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.38s cubic-bezier(0.34, 1.48, 0.64, 1);
+}
+
+.mini-thumb-stack img + img {
+  margin-left: -10px;
+}
+
+.mini-folder-btn:hover .mini-thumb-stack img:first-child {
+  transform: translate(-3px, -5px) rotate(-10deg);
+}
+
+.mini-folder-btn:hover .mini-thumb-stack img:nth-child(2) {
+  transform: translate(0, -7px) rotate(4deg);
+}
+
+.mini-folder-btn:hover .mini-thumb-stack img:nth-child(3) {
+  transform: translate(3px, -5px) rotate(12deg);
+}
+
+.exp-card,
+.edu-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.exp-card:hover,
+.edu-card:hover {
+  transform: translateY(-5px) scale(1.035);
+}
+
+.edu-card-active {
+  border: none;
+  box-shadow: none;
+}
+
+/* Secret Education Merge States (Subtle, tanpa membocorkan rahasia) */
+.edu-card[data-edu-key] {
+  cursor: pointer;
+  user-select: none;
+}
+
+.edu-card.is-merge-armed {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.edu-card.is-merge-armed h3 {
+  color: var(--accent);
+}
+
+.edu-card.is-drop-target {
+  transform: scale(1.07);
+}
+
+/* Secret Memory Panel di sisi kanan Education (tersembunyi sampai diaktifkan) */
+.secret-memory-panel {
+  background-color: var(--bg-glass-card);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: var(--shadow-card);
+}
+
+.secret-letter-scroll {
+  max-height: 240px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-glass) transparent;
+}
+
+.secret-letter-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.secret-letter-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-glass);
+  border-radius: 9999px;
+}
+
+.secret-photo-stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.secret-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Locked Vault Card & PIN Input */
+.secret-pin-input {
+  background-color: var(--bg-glass-nav);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  letter-spacing: 0.42em;
+  text-align: center;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.secret-pin-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.secret-pin-input::placeholder {
+  letter-spacing: 0.32em;
+  color: var(--text-muted);
+}
+
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.is-pin-shake {
+  animation: pinShake 0.38s ease;
+  border-color: #f43f5e !important;
+}
+
+/* ---------- 8. INTERACTIVE 3D HOVER-LIFT FOLDERS (TANPA GARIS KOTAK LUAR) ---------- */
+.folder-trigger {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.folder-trigger:hover,
+.folder-trigger:focus-visible {
+  transform: translateY(-5px) scale(1.03);
+  outline: none;
+}
+
+.folder-stage {
+  position: relative;
+  width: 142px;
+  max-width: 100%;
+  height: 132px;
+  margin: 1.5rem auto 0.9rem;
+  perspective: 900px;
+}
+
+.folder-back {
+  position: absolute;
+  inset: 14px 0 0 0;
+  border-radius: 13px;
+  background: var(--folder-back);
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.52);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.folder-tab {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 58px;
+  height: 15px;
+  border-radius: 8px 10px 0 0;
+  background: var(--folder-back);
+  border-top: 1px solid var(--border-glass);
+  border-left: 1px solid var(--border-glass);
+  border-right: 1px solid var(--border-glass);
+}
+
+.folder-photos {
+  position: absolute;
+  inset: 8px 8px 12px 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.folder-photo {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 72px;
+  height: 90px;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+  background-color: var(--bg-elevated);
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.5);
+  transform-origin: bottom center;
+  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.34, 1.48, 0.64, 1),
+              box-shadow 0.4s ease,
+              border-color 0.35s ease;
+}
+
+.folder-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.folder-photo-1 {
+  transform: translate3d(-84%, -4px, 0) rotate(-9deg);
+  z-index: 1;
+}
+
+.folder-photo-2 {
+  transform: translate3d(-50%, -10px, 0) rotate(0deg);
+  z-index: 3;
+}
+
+.folder-photo-3 {
+  transform: translate3d(-16%, -4px, 0) rotate(9deg);
+  z-index: 2;
+}
+
+.folder-trigger:hover .folder-photo-1,
+.folder-trigger:focus-visible .folder-photo-1 {
+  transform: translate3d(-98%, -28px, 0) rotate(-14deg) scale(1.04);
+}
+
+.folder-trigger:hover .folder-photo-2,
+.folder-trigger:focus-visible .folder-photo-2 {
+  transform: translate3d(-50%, -38px, 0) rotate(0deg) scale(1.08);
+  border-color: var(--accent);
+}
+
+.folder-trigger:hover .folder-photo-3,
+.folder-trigger:focus-visible .folder-photo-3 {
+  transform: translate3d(-2%, -28px, 0) rotate(14deg) scale(1.04);
+}
+
+.folder-front {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 0;
+  height: 84px;
+  z-index: 4;
+  border-radius: 12px 12px 14px 14px;
+  background: var(--folder-front);
+  border: 1px solid var(--border-glass);
+  border-top: 1px solid var(--folder-highlight);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.45),
+              inset 0 1px 0 var(--folder-highlight);
+  transform-origin: bottom center;
+  transform: rotateX(0deg);
+  transition: transform 0.48s cubic-bezier(0.34, 1.35, 0.64, 1),
+              border-color 0.35s ease,
+              box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 11px;
+}
+
+.folder-trigger:hover .folder-front,
+.folder-trigger:focus-visible .folder-front {
+  transform: rotateX(-16deg) translateY(2px);
+  border-color: var(--border-hover);
+  box-shadow: 0 22px 42px -14px var(--accent-glow),
+              inset 0 1px 0 var(--folder-highlight);
+}
+
+@media (min-width: 640px) {
+  .folder-stage {
+    width: 248px;
+    height: 205px;
+    margin: 2.25rem auto 1.25rem;
+    perspective: 1100px;
+  }
+
+  .folder-back {
+    inset: 24px 0 0 0;
+    border-radius: 18px;
+  }
+
+  .folder-tab {
+    top: -19px;
+    width: 102px;
+    height: 23px;
+    border-radius: 12px 14px 0 0;
+  }
+
+  .folder-photos {
+    inset: 14px 14px 18px 14px;
+  }
+
+  .folder-photo {
+    bottom: 10px;
+    width: 120px;
+    height: 146px;
+    border-radius: 12px;
+    border-width: 2px;
+  }
+
+  .folder-photo-1 {
+    transform: translate3d(-86%, -6px, 0) rotate(-9deg);
+  }
+
+  .folder-photo-2 {
+    transform: translate3d(-50%, -14px, 0) rotate(0deg);
+  }
+
+  .folder-photo-3 {
+    transform: translate3d(-14%, -6px, 0) rotate(9deg);
+  }
+
+  .folder-trigger:hover .folder-photo-1,
+  .folder-trigger:focus-visible .folder-photo-1 {
+    transform: translate3d(-102%, -42px, 0) rotate(-14deg) scale(1.04);
+  }
+
+  .folder-trigger:hover .folder-photo-2,
+  .folder-trigger:focus-visible .folder-photo-2 {
+    transform: translate3d(-50%, -58px, 0) rotate(0deg) scale(1.08);
+  }
+
+  .folder-trigger:hover .folder-photo-3,
+  .folder-trigger:focus-visible .folder-photo-3 {
+    transform: translate3d(2%, -42px, 0) rotate(14deg) scale(1.04);
+  }
+
+  .folder-front {
+    left: -4px;
+    right: -4px;
+    height: 132px;
+    border-radius: 16px 16px 18px 18px;
+    padding: 16px 18px;
+  }
+}
+
+/* ---------- 9. MODAL CAROUSEL SWIPEABLE (1 FOTO BESAR, GESER KANAN/KIRI) ---------- */
+.gallery-modal-backdrop {
+  background-color: var(--bg-modal);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+
+.carousel-viewport:active {
+  cursor: grabbing;
+}
+
+.carousel-track {
+  display: flex;
+  will-change: transform;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carousel-track.is-dragging {
+  transition: none;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--border-glass);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.carousel-dot.is-active {
+  width: 26px;
+  background-color: var(--accent);
+}
+
+/* ---------- 10. BUTTONS & SOCIAL CARDS ---------- */
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-on);
+  border: 1px solid var(--accent);
+  box-shadow: 0 10px 28px -10px var(--accent-glow);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.28s ease,
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-deep);
+  border-color: var(--accent-deep);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 34px -10px var(--accent-glow);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: var(--bg-glass);
+  color: var(--text-primary);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.28s ease,
+              border-color 0.28s ease,
+              color 0.28s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.social-card {
+  background-color: var(--bg-glass-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease,
+              background-color 0.3s ease,
+              box-shadow 0.32s ease;
+  will-change: transform;
+}
+
+.social-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: var(--border-hover);
+  box-shadow: 0 16px 36px -18px var(--accent-glow);
+}
+
+.social-card:active {
+  transform: scale(0.985);
+}
+
+.social-icon-wrap {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--border-glass);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.social-card:hover .social-icon-wrap {
+  background-color: var(--accent);
+  color: var(--accent-on);
+  transform: scale(1.08);
+}
+
+.social-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+}
+
+.social-card:hover .social-arrow {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+
+/* ---------- 11. OVERSIZED STATEMENT BANNER ---------- */
+.statement-line-1 {
+  font-size: clamp(1.85rem, 6.6vw, 6.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+.statement-line-2 {
+  font-size: clamp(1rem, 3.2vw, 3.4rem);
+  line-height: 1.1;
+  letter-spacing: clamp(0.18em, 0.7vw, 0.34em);
+  color: var(--accent);
+  padding-left: clamp(0.18em, 0.7vw, 0.34em);
+}
+
+/* ---------- 12. WORD-SPLIT REVEAL ANIMATION STRUCTURE ---------- */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ---------- 13. BOTTOM CONTACT PILL BAR ---------- */
+.footer-pill {
+  background-color: var(--bg-pill);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- 14. ACCESSIBILITY & LENIS BASE ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
